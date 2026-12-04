@@ -44,7 +44,7 @@ donc pas nécessaire de modifier son solde séparément.
 
 Remplacez les fichiers de la version précédente par ceux de ce dossier en
 conservant l’arborescence, puis rechargez l’application. Le cache PWA passe à la
-version `patrimoine-v5.5.2`. Les données IndexedDB et les sauvegardes antérieures
+version `patrimoine-v5.5.3`. Les données IndexedDB et les sauvegardes antérieures
 restent compatibles.
 
 Après publication, si l’ancienne interface reste affichée, fermez complètement
