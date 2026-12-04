@@ -1,4 +1,4 @@
-# Mon Patrimoine — V5.5.1
+# Mon Patrimoine — V5.5.2
 
 Application PWA locale de suivi patrimonial, modernisée avec une interface sombre inspirée d’iOS et une identité violette propre à Patrimoine.
 
@@ -24,9 +24,10 @@ Les fournisseurs sont indépendants et disposent chacun de leur propre délai,
 diagnostic et date de dernière réussite. Les derniers cours valides restent
 enregistrés localement et affichés en cas d’échec réseau.
 
-Après installation, lancez une première fois le workflow **Actualiser les cours
-boursiers** dans l’onglet Actions du dépôt. La procédure complète se trouve dans
-`MISE_A_JOUR_V5_3.md`.
+Après installation, sélectionnez **GitHub Actions** comme source de GitHub Pages,
+puis lancez une première fois le workflow **Actualiser les cours boursiers et
+publier Patrimoine**. La procédure complète se trouve dans
+`CORRECTIF_FLUX_GITHUB_V5_5_2.md`.
 
 ## Historique des opérations V5.4
 

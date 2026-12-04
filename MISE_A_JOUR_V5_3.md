@@ -6,8 +6,10 @@ Importez tout le contenu de l'archive à la racine du dépôt GitHub en conserva
 le dossier `.github`. Les données IndexedDB du navigateur ne sont ni effacées
 ni réinitialisées.
 
-Après l'import, ouvrez l'onglet **Actions** du dépôt et lancez une première fois
-le workflow **Actualiser les cours boursiers** avec **Run workflow**. Il sera
+Dans **Settings > Pages > Build and deployment**, choisissez **GitHub Actions**
+comme source. Ouvrez ensuite l'onglet **Actions** du dépôt et lancez une première
+fois le workflow **Actualiser les cours boursiers et publier Patrimoine** avec
+**Run workflow**. Il sera
 ensuite exécuté automatiquement deux fois par heure, du lundi au vendredi.
 
 Si GitHub demande une autorisation, activez dans **Settings > Actions > General >

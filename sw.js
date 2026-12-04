@@ -1,5 +1,5 @@
-const CACHE='patrimoine-v5.5.1';
-const ASSETS=['./','./index.html','./styles.css?v=551','./app.js?v=551','./manifest.webmanifest','./assets/seed.json?v=40','./assets/market-prices.json','./assets/market-symbols.json','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
+const CACHE='patrimoine-v5.5.2';
+const ASSETS=['./','./index.html','./styles.css?v=552','./app.js?v=552','./manifest.webmanifest','./assets/seed.json?v=40','./assets/market-prices.json','./assets/market-symbols.json','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

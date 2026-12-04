@@ -8,6 +8,7 @@ exécute ce script côté serveur, puis GitHub Pages distribue le JSON produit.
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,16 +28,25 @@ def load_json(path: Path, default):
 
 
 def latest_quote(symbol: str) -> tuple[float, str | None]:
-    ticker = yf.Ticker(symbol)
-    history = ticker.history(period="5d", interval="1d", auto_adjust=False)
-    closes = history["Close"].dropna() if "Close" in history else []
-    if len(closes) == 0:
-        raise ValueError("aucune clôture disponible")
-    price = float(closes.iloc[-1])
-    if not price > 0:
-        raise ValueError("cours invalide")
-    as_of = history.index[-1].isoformat() if len(history.index) else None
-    return price, as_of
+    """Récupère un cours avec trois tentatives avant de conserver l'ancienne valeur."""
+    last_error: Exception | None = None
+    for attempt in range(3):
+        try:
+            ticker = yf.Ticker(symbol)
+            history = ticker.history(period="5d", interval="1d", auto_adjust=False)
+            closes = history["Close"].dropna() if "Close" in history else []
+            if len(closes) == 0:
+                raise ValueError("aucune clôture disponible")
+            price = float(closes.iloc[-1])
+            if not price > 0:
+                raise ValueError("cours invalide")
+            as_of = history.index[-1].isoformat() if len(history.index) else None
+            return price, as_of
+        except Exception as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2**attempt)
+    raise ValueError(str(last_error or "cours indisponible"))
 
 
 def main() -> None:
@@ -63,9 +73,14 @@ def main() -> None:
         except Exception as exc:  # La valeur précédente reste publiée.
             errors[symbol] = str(exc)[:240]
 
+    generated_at = (
+        datetime.now(timezone.utc).isoformat()
+        if successes
+        else previous.get("generatedAt")
+    )
     payload = {
         "schemaVersion": 1,
-        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "generatedAt": generated_at,
         "source": "GitHub Actions / Yahoo Finance",
         "pending": successes == 0 and not quotes,
         "quotes": quotes,
