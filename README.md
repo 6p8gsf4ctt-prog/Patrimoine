@@ -1,4 +1,4 @@
-# Mon Patrimoine — V5.4
+# Mon Patrimoine — V5.5.1
 
 Application PWA locale de suivi patrimonial, modernisée avec une interface sombre inspirée d’iOS et une identité violette propre à Patrimoine.
 
@@ -35,6 +35,24 @@ enregistré, le montant total et les frais éventuels. Les anciennes opérations
 compatibles : le prix unitaire est reconstitué à partir du total et de la quantité
 lorsque ces deux données existent. La section Historique de la fiche d’un actif a
 également été espacée pour rester clairement séparée des boutons sur smartphone.
+
+## Épargne V5.5
+
+L’application gère maintenant trois univers patrimoniaux : Crypto, Bourse et
+Épargne. Deux positions d’épargne sont ajoutées automatiquement, sans modifier
+les données existantes :
+
+- Livret d’épargne populaire (LEP) ;
+- MONABANQ.
+
+Leur solde est inclus dans la valeur totale du patrimoine. Dans les apports, un
+montant positif crédite automatiquement la position d’épargne choisie ; un
+montant négatif enregistre un retrait et diminue son solde. Un retrait supérieur
+au solde disponible est refusé. La modification ou la suppression d’un apport
+d’épargne met également à jour le mouvement de solde associé.
+
+La procédure d’utilisation et de mise à jour se trouve dans
+`MISE_A_JOUR_V5_5.md`.
 
 ## Sauvegardes V4
 

@@ -134,6 +134,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .chevron .app-icon{width:18px;height:18px;stroke-width:2}
 
 .split-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split-summary.three-way{grid-template-columns:repeat(3,minmax(0,1fr))}
 .summary-card{padding:19px 18px}.summary-card .section-label{margin:0 0 9px}
 .summary-value{font-weight:740;font-size:1.52rem;letter-spacing:-.04em;white-space:nowrap}
 .summary-detail,.summary-currency{font-size:.82rem;color:var(--muted);margin-top:6px}
@@ -255,6 +256,8 @@ dialog{color:var(--text)}dialog::backdrop{background:rgba(0,0,0,.68);-webkit-bac
 .position-meter{height:6px;margin-top:16px}.position-meter>span{display:block;height:100%;border-radius:inherit}.position-meter>span.positive{background:var(--green)}.position-meter>span.negative{background:var(--red)}
 .liquidity-card{border-color:rgba(191,90,242,.2);background:linear-gradient(145deg,rgba(191,90,242,.07),var(--surface) 46%)}
 .liquidity-icon{color:var(--accent-light);background:rgba(191,90,242,.12)}.liquidity-hero{border-color:rgba(191,90,242,.18)}
+.savings-card{border-color:rgba(48,209,88,.2);background:linear-gradient(145deg,rgba(48,209,88,.07),var(--surface) 46%)}
+.savings-icon{color:var(--green);background:rgba(48,209,88,.12)}.savings-progress>span{background:var(--green)}
 
 .year-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.year-tabs::-webkit-scrollbar{display:none}
 .year-tab{flex:0 0 auto;min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:690;font-size:.84rem}
@@ -305,6 +308,7 @@ dialog{color:var(--text)}dialog::backdrop{background:rgba(0,0,0,.68);-webkit-bac
 @media(max-width:560px){
   .app-content{padding-left:14px;padding-right:14px}.app-header{padding-left:18px;padding-right:18px}.app-header h1{font-size:1.95rem}
   .icon-action{width:42px;height:42px;min-width:42px}.split-summary{grid-template-columns:1fr}.hero-meta{grid-template-columns:1fr}
+  .split-summary.three-way{grid-template-columns:1fr}
   .hero-meta>div+div{border-left:0;padding-left:0}.list-row{padding:14px 15px}.simple-table th,.simple-table td{padding:13px 12px;font-size:.84rem}
   .modal-actions .button{flex:1}.sheet{padding-left:14px;padding-right:14px}.detail-year-head{display:block}.detail-year-total{display:block;padding:0 2px 12px;text-align:right}
   .asset-history{margin-top:34px}.transaction-row{padding:17px 15px;gap:10px}.operation-unit-price{font-size:.82rem!important}
