@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T16:20:39.556385+00:00",
+  "generatedAt": "2026-12-29T00:46:44.800534+00:00",
   "source": "GitHub Actions / Yahoo Finance",
   "pending": false,
   "quotes": {
     "EWLD.PA": {
-      "price": 42.095001220703125,
+      "price": 42.150001525878906,
       "currency": "EUR",
       "label": "Amundi MSCI World",
       "asOf": "2026-12-28T00:00:00+01:00",
       "source": "Yahoo Finance"
     },
     "SXR8.DE": {
-      "price": 748.6799926757812,
+      "price": 749.6400146484375,
       "currency": "EUR",
       "label": "Core S&P 500 USD (Acc)",
       "asOf": "2026-12-28T00:00:00+01:00",
